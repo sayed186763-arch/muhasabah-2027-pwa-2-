@@ -1,6 +1,7 @@
 {
   "name": "দৈনিক মুহাসাবা ও আমল ডায়েরি ২০২৭",
   "short_name": "মুহাসাবা ২০২৭",
+  "description": "দৈনিক মুহাসাবা, নামাজ, কুরআন, পড়াশোনা ও খরচের ডায়েরি।",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F7F4EB",
