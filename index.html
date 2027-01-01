@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#065F46" />
+  <title>দৈনিক মুহাসাবা ও আমল ডায়েরি ২০২৭</title>
+  <link rel="manifest" href="./manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'] },
+          colors: {
+            paper: { 50: '#FDFCF8', 100: '#F7F4EB', 200: '#EEE9DA', 300: '#DFD7C2' },
+            emeralddeep: { 50: '#ECF5F2', 100: '#D1E7DF', 600: '#047857', 700: '#065F46', 800: '#064E3B' },
+            goldwarm: { 50: '#FCF6EC', 100: '#F6E6CE', 500: '#B45309', 600: '#92400E' },
+            slateink: { 900: '#1E293B', 700: '#334155', 500: '#64748B', 400: '#94A3B8' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #F7F4EB; color: #1E293B; font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif; -webkit-tap-highlight-color: transparent; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #F7F4EB; }
+    ::-webkit-scrollbar-thumb { background: #C2D4CC; border-radius: 9999px; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chevron-icon { transform: rotate(180deg); }
+    @keyframes slideUp { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    .toast-anim { animation: slideUp 0.25s ease forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 sm:pb-16">
+  <header class="sticky top-0 z-30 bg-emeralddeep-700 text-paper-50 shadow-md">
+    <div class="max-w-3xl mx-auto px-4 py-3 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-paper-50/15 border border-paper-50/20 flex items-center justify-center">
+            <i data-lucide="moon-star" class="w-5 h-5 text-goldwarm-100"></i>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold leading-tight tracking-tight">দৈনিক মুহাসাবা ও আমল ডায়েরি</h1>
+            <p id="sync-status-badge" class="text-[11px] text-emeralddeep-100 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-goldwarm-100 inline-block"></span>
+              <span>লোকাল মোড (অফলাইনেও সংরক্ষিত)</span>
+            </p>
+          </div>
+        </div>
+        <button onclick="switchTab('settings')" class="p-2 rounded-xl bg-paper-50/10 hover:bg-paper-50/20 text-paper-50 transition" title="ব্যাকআপ ও সেটিংস">
+          <i data-lucide="cloud" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="bg-emeralddeep-800/70 border border-paper-50/10 rounded-xl px-3 py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] sm:text-xs">
+        <span id="header-date-en" class="font-medium text-paper-50 flex items-center gap-1">
+          <i data-lucide="calendar" class="w-3 h-3 text-goldwarm-100"></i> ...
+        </span>
+        <span id="header-date-bn" class="font-medium text-emeralddeep-100">...</span>
+        <span id="header-date-ar" class="font-medium text-goldwarm-100" dir="auto">...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-3xl mx-auto px-3.5 sm:px-4 pt-4 space-y-4">
+    <section id="tab-today" class="space-y-4">
+      <div class="bg-paper-50 border border-paper-300 rounded-2xl p-3 sm:p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="changeDay(-1)" class="p-2 rounded-xl bg-paper-100 hover:bg-paper-200 text-slateink-700 active:scale-95 transition" title="আগের দিন">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <div class="text-center flex-1 min-w-0">
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <span id="slide-date-title" class="text-base sm:text-lg font-bold text-emeralddeep-700">আজ</span>
+              <input type="date" id="slide-date-picker" onchange="jumpToDate(this.value)" class="bg-paper-100 border border-paper-300 rounded-lg px-2 py-0.5 text-xs text-slateink-700 focus:outline-none focus:ring-2 focus:ring-emeralddeep-600 cursor-pointer" />
+            </div>
+            <p id="slide-date-sub" class="text-[11px] text-slateink-500 mt-0.5 truncate"></p>
+          </div>
+          <div class="flex items-center gap-1">
+            <button id="btn-go-today" onclick="goToToday()" class="hidden text-xs font-semibold bg-emeralddeep-50 text-emeralddeep-700 border border-emeralddeep-100 px-2.5 py-1.5 rounded-lg">আজ</button>
+            <button onclick="changeDay(1)" class="p-2 rounded-xl bg-paper-100 hover:bg-paper-200 text-slateink-700 active:scale-95 transition" title="পরের দিন">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+        <div class="space-y-1.5 pt-1 border-t border-paper-200">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slateink-700">আজকের সার্বিক অগ্রগতি</span>
+            <span id="daily-progress-text" class="font-bold text-emeralddeep-700">০%</span>
+          </div>
+          <div class="w-full h-2.5 bg-paper-200 rounded-full overflow-hidden">
+            <div id="daily-progress-bar" class="h-full bg-emeralddeep-700 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <details open class="bg-paper-50 border border-paper-300 rounded-2xl shadow-sm overflow-hidden">
+        <summary class="px-4 py-3.5 bg-emeralddeep-50/70 border-b border-paper-200 flex items-center justify-between cursor-pointer select-none">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-emeralddeep-700 text-paper-50 flex items-center justify-center">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-sm sm:text-base text-emeralddeep-800">১. ইবাদত ও আমল</h2>
+              <p class="text-[11px] text-slateink-500">সকাল-সন্ধ্যা, ৫ ওয়াক্ত নামাজ, নফল, তাহাজ্জুদ, রোজা, দরুদ ও কুরআন</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-emeralddeep-700 chevron-icon transition-transform"></i>
+        </summary>
+        <div class="p-4 space-y-5">
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center justify-between p-3 rounded-xl border border-paper-300 bg-paper-100/70 cursor-pointer hover:bg-emeralddeep-50/50 transition">
+              <span class="text-sm font-semibold text-slateink-900">সকালের আমল</span>
+              <input type="checkbox" id="chk-morning-amol" onchange="updateField('ibadah.morningAmol', this.checked)" class="w-5 h-5 accent-emeralddeep-700 rounded" />
+            </label>
+            <label class="flex items-center justify-between p-3 rounded-xl border border-paper-300 bg-paper-100/70 cursor-pointer hover:bg-emeralddeep-50/50 transition">
+              <span class="text-sm font-semibold text-slateink-900">সন্ধ্যার আমল</span>
+              <input type="checkbox" id="chk-evening-amol" onchange="updateField('ibadah.eveningAmol', this.checked)" class="w-5 h-5 accent-emeralddeep-700 rounded" />
+            </label>
+          </div>
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-bold text-emeralddeep-800 flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-emeralddeep-700"></i> পাঁচ ওয়াক্ত নামাজ (ফজর, যোহর, আসর, মাগরিব, এশা)
+            </h3>
+            <div id="prayers-container" class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-paper-100/70 border border-paper-300 rounded-xl px-3 py-2.5">
+                <span class="text-sm font-bold text-slateink-900 min-w-[64px]">ফজর</span>
+                <div class="flex gap-1.5">
+                  <button type="button" data-prayer="fajr" data-status="awal" onclick="togglePrayer('fajr', 'awal')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">আউয়াল ওয়াক্ত</button>
+                  <button type="button" data-prayer="fajr" data-status="late" onclick="togglePrayer('fajr', 'late')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">একটু দেরি</button>
+                  <button type="button" data-prayer="fajr" data-status="qaza" onclick="togglePrayer('fajr', 'qaza')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">কাজা</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-paper-100/70 border border-paper-300 rounded-xl px-3 py-2.5">
+                <span class="text-sm font-bold text-slateink-900 min-w-[64px]">যোহর</span>
+                <div class="flex gap-1.5">
+                  <button type="button" data-prayer="dhuhr" data-status="awal" onclick="togglePrayer('dhuhr', 'awal')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">আউয়াল ওয়াক্ত</button>
+                  <button type="button" data-prayer="dhuhr" data-status="late" onclick="togglePrayer('dhuhr', 'late')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">একটু দেরি</button>
+                  <button type="button" data-prayer="dhuhr" data-status="qaza" onclick="togglePrayer('dhuhr', 'qaza')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">কাজা</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-paper-100/70 border border-paper-300 rounded-xl px-3 py-2.5">
+                <span class="text-sm font-bold text-slateink-900 min-w-[64px]">আসর</span>
+                <div class="flex gap-1.5">
+                  <button type="button" data-prayer="asr" data-status="awal" onclick="togglePrayer('asr', 'awal')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">আউয়াল ওয়াক্ত</button>
+                  <button type="button" data-prayer="asr" data-status="late" onclick="togglePrayer('asr', 'late')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">একটু দেরি</button>
+                  <button type="button" data-prayer="asr" data-status="qaza" onclick="togglePrayer('asr', 'qaza')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">কাজা</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-paper-100/70 border border-paper-300 rounded-xl px-3 py-2.5">
+                <span class="text-sm font-bold text-slateink-900 min-w-[64px]">মাগরিব</span>
+                <div class="flex gap-1.5">
+                  <button type="button" data-prayer="maghrib" data-status="awal" onclick="togglePrayer('maghrib', 'awal')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">আউয়াল ওয়াক্ত</button>
+                  <button type="button" data-prayer="maghrib" data-status="late" onclick="togglePrayer('maghrib', 'late')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">একটু দেরি</button>
+                  <button type="button" data-prayer="maghrib" data-status="qaza" onclick="togglePrayer('maghrib', 'qaza')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">কাজা</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-paper-100/70 border border-paper-300 rounded-xl px-3 py-2.5">
+                <span class="text-sm font-bold text-slateink-900 min-w-[64px]">এশা</span>
+                <div class="flex gap-1.5">
+                  <button type="button" data-prayer="isha" data-status="awal" onclick="togglePrayer('isha', 'awal')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">আউয়াল ওয়াক্ত</button>
+                  <button type="button" data-prayer="isha" data-status="late" onclick="togglePrayer('isha', 'late')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">একটু দেরি</button>
+                  <button type="button" data-prayer="isha" data-status="qaza" onclick="togglePrayer('isha', 'qaza')" class="prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition bg-paper-50 text-slateink-700 border-paper-300">কাজা</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-emeralddeep-50/50 border border-emeralddeep-100 rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-emeralddeep-800">নফল নামাজ</label>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" min="0" id="inp-nafl-rakat" oninput="updateField('ibadah.naflRakat', Number(this.value)||0)" placeholder="০" class="w-16 bg-paper-50 border border-paper-300 rounded-lg px-2 py-1 text-xs text-center font-bold focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+                  <span class="text-xs text-slateink-500">রাকাত</span>
+                </div>
+              </div>
+              <input type="text" id="inp-nafl-note" oninput="updateField('ibadah.naflNote', this.value)" placeholder="কোন নফল (ইশরাক, চাশত, আওয়াবীন)..." class="w-full bg-paper-50 border border-paper-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+            </div>
+            <div class="bg-emeralddeep-50/50 border border-emeralddeep-100 rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emeralddeep-800">তাহাজ্জুদ নামাজ</span>
+                <div class="flex gap-1.5">
+                  <button type="button" id="btn-tahajjud-yes" onclick="setBoolToggle('ibadah.tahajjudDone', true)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition">পড়েছি</button>
+                  <button type="button" id="btn-tahajjud-no" onclick="setBoolToggle('ibadah.tahajjudDone', false)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition">পড়িনি</button>
+                </div>
+              </div>
+              <input type="number" min="0" id="inp-tahajjud-rakat" oninput="updateField('ibadah.tahajjudRakat', Number(this.value)||0)" placeholder="রাকাত সংখ্যা" class="w-full bg-paper-50 border border-paper-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+            </div>
+          </div>
+          <div class="bg-goldwarm-50/70 border border-goldwarm-100 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-goldwarm-600">রোজা (সওম)</span>
+              <div class="flex gap-1.5">
+                <button type="button" id="btn-roza-yes" onclick="setBoolToggle('ibadah.rozaDone', true)" class="px-3 py-1 rounded-lg text-[11px] font-semibold border transition">রেখেছি</button>
+                <button type="button" id="btn-roza-no" onclick="setBoolToggle('ibadah.rozaDone', false)" class="px-3 py-1 rounded-lg text-[11px] font-semibold border transition">রাখিনি</button>
+              </div>
+            </div>
+            <input type="text" id="inp-roza-note" oninput="updateField('ibadah.rozaNote', this.value)" placeholder="নোট (যেমন: সোমবার/বৃহস্পতিবার, আইয়ামে বীয, কাজা বা নফল)..." class="w-full bg-paper-50 border border-paper-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-goldwarm-500" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-paper-100/70 border border-paper-300 rounded-xl p-3 space-y-2">
+              <label class="text-xs font-bold text-slateink-700 block">দরুদ শরীফ সংখ্যা</label>
+              <div class="flex items-center gap-1.5">
+                <input type="number" min="0" id="inp-durood" oninput="updateField('ibadah.duroodCount', Number(this.value)||0)" placeholder="০" class="w-full bg-paper-50 border border-paper-300 rounded-lg px-2.5 py-1.5 text-sm font-bold text-emeralddeep-700 focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+                <button type="button" onclick="incrementCount('durood', 1)" class="px-2 py-1.5 rounded-lg bg-paper-50 text-emeralddeep-700 border border-paper-300 text-xs font-bold">+১</button>
+                <button type="button" onclick="incrementCount('durood', 10)" class="px-2 py-1.5 rounded-lg bg-emeralddeep-50 text-emeralddeep-700 border border-emeralddeep-100 text-xs font-bold">+১০</button>
+                <button type="button" onclick="incrementCount('durood', 100)" class="px-2 py-1.5 rounded-lg bg-emeralddeep-700 text-paper-50 text-xs font-bold">+১০০</button>
+              </div>
+            </div>
+            <div class="bg-paper-100/70 border border-paper-300 rounded-xl p-3 space-y-2">
+              <label class="text-xs font-bold text-slateink-700 block">ইস্তেগফার সংখ্যা</label>
+              <div class="flex items-center gap-1.5">
+                <input type="number" min="0" id="inp-istighfar" oninput="updateField('ibadah.istighfarCount', Number(this.value)||0)" placeholder="০" class="w-full bg-paper-50 border border-paper-300 rounded-lg px-2.5 py-1.5 text-sm font-bold text-emeralddeep-700 focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+                <button type="button" onclick="incrementCount('istighfar', 1)" class="px-2 py-1.5 rounded-lg bg-paper-50 text-emeralddeep-700 border border-paper-300 text-xs font-bold">+১</button>
+                <button type="button" onclick="incrementCount('istighfar', 10)" class="px-2 py-1.5 rounded-lg bg-emeralddeep-50 text-emeralddeep-700 border border-emeralddeep-100 text-xs font-bold">+১০</button>
+                <button type="button" onclick="incrementCount('istighfar', 100)" class="px-2 py-1.5 rounded-lg bg-emeralddeep-700 text-paper-50 text-xs font-bold">+১০০</button>
+              </div>
+            </div>
+          </div>
+          <div class="bg-goldwarm-50/70 border border-goldwarm-100 rounded-xl p-3 space-y-2.5">
+            <h3 class="text-xs font-bold text-goldwarm-600 flex items-center gap-1.5">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i> কোরআন তেলাওয়াত
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input type="text" id="inp-quran-surah" oninput="updateField('ibadah.quranSurah', this.value)" placeholder="সূরার নাম" class="bg-paper-50 border border-paper-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-goldwarm-500" />
+              <input type="text" id="inp-quran-ayah" oninput="updateField('ibadah.quranAyah', this.value)" placeholder="আয়াত সংখ্যা / রেঞ্জ" class="bg-paper-50 border border-paper-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-goldwarm-500" />
+              <input type="number" min="0" id="inp-quran-pages" oninput="updateField('ibadah.quranPages', Number(this.value)||0)" placeholder="পৃষ্ঠা সংখ্যা" class="bg-paper-50 border border-paper-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-goldwarm-500" />
+            </div>
+          </div>
+          <div class="bg-paper-100/70 border border-paper-300 rounded-xl p-3 space-y-2">
+            <label class="text-xs font-bold text-slateink-700 block">কোরআন মুখস্থ (হিফজ) — বর্তমানে কোথায় আছি</label>
+            <input type="text" id="inp-hifz-pos" oninput="updateField('ibadah.hifzPosition', this.value)" placeholder="যেমন: সূরা মূলক, আয়াত ১৫ পর্যন্ত / পৃষ্ঠা ৫৬২" class="w-full bg-paper-50 border border-paper-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+          </div>
+          <div class="bg-paper-100/70 border border-paper-300 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-slateink-700 flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="chk-sadaqah" onchange="updateField('ibadah.sadaqahDone', this.checked)" class="w-4 h-4 accent-emeralddeep-700" />
+                <span>আজ সাদকা করেছি</span>
+              </label>
+              <div class="flex items-center gap-1.5">
+                <input type="number" min="0" id="inp-sadaqah-amount" oninput="updateField('ibadah.sadaqahAmount', Number(this.value)||0)" placeholder="পরিমাণ" class="w-24 bg-paper-50 border border-paper-300 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+                <span class="text-xs text-slateink-500">টাকা</span>
+              </div>
+            </div>
+            <input type="text" id="inp-sadaqah-note" oninput="updateField('ibadah.sadaqahNote', this.value)" placeholder="সাদকার নোট (ঐচ্ছিক)" class="w-full bg-paper-50 border border-paper-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-paper-100/70 border border-paper-300 rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-slateink-700">দোয়া মুখস্থ</label>
+                <input type="number" min="0" id="inp-dua-count" oninput="updateField('ibadah.duaMemCount', Number(this.value)||0)" placeholder="কয়টি" class="w-16 bg-paper-50 border border-paper-300 rounded-lg px-2 py-1 text-xs text-center focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+              </div>
+              <textarea id="inp-dua-text" rows="2" oninput="updateField('ibadah.duaMemText', this.value)" placeholder="কোন দোয়াটি মুখস্থ করেছি..." class="w-full bg-paper-50 border border-paper-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeralddeep-600 resize-none"></textarea>
+            </div>
+            <div class="bg-paper-100/70 border border-paper-300 rounded-xl p-3 space-y-2">
+              <label class="text-xs font-bold text-slateink-700 block">অন্যের জন্য দোয়া</label>
+              <textarea id="inp-dua-others" rows="3" oninput="updateField('ibadah.duaForOthers', this.value)" placeholder="আজ যাদের জন্য দোয়া করেছি (মা-বাবা, পরিবার, বন্ধু, উম্মাহ)..." class="w-full bg-paper-50 border border-paper-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeralddeep-600 resize-none"></textarea>
+            </div>
+          </div>
+          <div class="bg-paper-100/70 border border-paper-300 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slateink-700">সেল্ফ রুকাইয়াহ</span>
+              <div class="flex gap-1.5">
+                <button type="button" id="btn-ruqyah-yes" onclick="setBoolToggle('ibadah.ruqyahDone', true)" class="px-3 py-1 rounded-lg text-[11px] font-semibold border transition">করেছি</button>
+                <button type="button" id="btn-ruqyah-no" onclick="setBoolToggle('ibadah.ruqyahDone', false)" class="px-3 py-1 rounded-lg text-[11px] font-semibold border transition">করিনি</button>
+              </div>
+            </div>
+            <input type="text" id="inp-ruqyah-time" oninput="updateField('ibadah.ruqyahTime', this.value)" placeholder="কখন এবং কত মিনিট করেছি (যেমন: ফজরের পর ২০ মিনিট)..." class="w-full bg-paper-50 border border-paper-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+          </div>
+          <div id="custom-ibadah-container" class="space-y-2"></div>
+        </div>
+      </details>
+
+      <details open class="bg-paper-50 border border-paper-300 rounded-2xl shadow-sm overflow-hidden">
+        <summary class="px-4 py-3.5 bg-emeralddeep-50/40 border-b border-paper-200 flex items-center justify-between cursor-pointer select-none">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-emeralddeep-600 text-paper-50 flex items-center justify-center">
+              <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-sm sm:text-base text-emeralddeep-800">২. মাসনুন আমল (সুন্নাহ)</h2>
+              <p class="text-[11px] text-slateink-500">দৈনন্দিন দোয়া, মেসওয়াক ও অন্যান্য সুন্নাহ</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-emeralddeep-700 chevron-icon transition-transform"></i>
+        </summary>
+        <div class="p-4 space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center justify-between p-2.5 rounded-xl border border-paper-300 bg-paper-100/70 cursor-pointer hover:bg-emeralddeep-50/40 transition">
+              <span class="text-xs font-semibold text-slateink-900">সকালে ঘুম থেকে ওঠার দোয়া</span>
+              <input type="checkbox" id="chk-ms-wakeup" onchange="updateField('masnun.wakeUpDua', this.checked)" class="w-4 h-4 accent-emeralddeep-700" />
+            </label>
+            <label class="flex items-center justify-between p-2.5 rounded-xl border border-paper-300 bg-paper-100/70 cursor-pointer hover:bg-emeralddeep-50/40 transition">
+              <span class="text-xs font-semibold text-slateink-900">বাথরুমে যাওয়া ও বের হওয়ার দোয়া</span>
+              <input type="checkbox" id="chk-ms-washroom" onchange="updateField('masnun.washroomDua', this.checked)" class="w-4 h-4 accent-emeralddeep-700" />
+            </label>
+            <label class="flex items-center justify-between p-2.5 rounded-xl border border-paper-300 bg-paper-100/70 cursor-pointer hover:bg-emeralddeep-50/40 transition">
+              <span class="text-xs font-semibold text-slateink-900">খাবারের দোয়া (শুরু ও শেষ)</span>
+              <input type="checkbox" id="chk-ms-food" onchange="updateField('masnun.foodDua', this.checked)" class="w-4 h-4 accent-emeralddeep-700" />
+            </label>
+            <label class="flex items-center justify-between p-2.5 rounded-xl border border-paper-300 bg-paper-100/70 cursor-pointer hover:bg-emeralddeep-50/40 transition">
+              <span class="text-xs font-semibold text-slateink-900">মেসওয়াক করা</span>
+              <input type="checkbox" id="chk-ms-miswak" onchange="updateField('masnun.miswak', this.checked)" class="w-4 h-4 accent-emeralddeep-700" />
+            </label>
+            <label class="flex items-center justify-between p-2.5 rounded-xl border border-paper-300 bg-paper-100/70 cursor-pointer hover:bg-emeralddeep-50/40 transition">
+              <span class="text-xs font-semibold text-slateink-900">ঘুমানোর আগের দোয়া ও আমল</span>
+              <input type="checkbox" id="chk-ms-sleep" onchange="updateField('masnun.sleepDua', this.checked)" class="w-4 h-4 accent-emeralddeep-700" />
+            </label>
+            <label class="flex items-center justify-between p-2.5 rounded-xl border border-paper-300 bg-paper-100/70 cursor-pointer hover:bg-emeralddeep-50/40 transition">
+              <span class="text-xs font-semibold text-slateink-900">ঘরে ঢোকা ও বের হওয়ার দোয়া</span>
+              <input type="checkbox" id="chk-ms-home" onchange="updateField('masnun.homeDua', this.checked)" class="w-4 h-4 accent-emeralddeep-700" />
+            </label>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slateink-700 block mb-1">অন্যান্য মাসনুন আমল (কী কী কাজের কী কী মাসনুন আমল করেছি)</label>
+            <textarea id="inp-masnun-notes" rows="2" oninput="updateField('masnun.otherNotes', this.value)" placeholder="আজ কোন কোন কাজের কী কী মাসনুন আমল করেছি বা কোনটি বাদ পড়েছে..." class="w-full bg-paper-100/60 border border-paper-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emeralddeep-600 resize-none"></textarea>
+          </div>
+          <div id="custom-masnun-container" class="space-y-2"></div>
+        </div>
+      </details>
+
+      <details open class="bg-paper-50 border border-paper-300 rounded-2xl shadow-sm overflow-hidden">
+        <summary class="px-4 py-3.5 bg-paper-100 border-b border-paper-200 flex items-center justify-between cursor-pointer select-none">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-slateink-700 text-paper-50 flex items-center justify-center">
+              <i data-lucide="moon" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-sm sm:text-base text-slateink-900">৩. ঘুম ও দৈনিক ব্যায়াম</h2>
+              <p class="text-[11px] text-slateink-500">সকালের ঘুম, ঘুমের সময়সূচি ও ব্যায়ামের হিসাব</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-slateink-700 chevron-icon transition-transform"></i>
+        </summary>
+        <div class="p-4 space-y-3.5">
+          <div class="bg-paper-100/70 border border-paper-300 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slateink-700">সকালে ঘুমিয়েছি কি?</span>
+            <div class="flex gap-1.5">
+              <button type="button" id="btn-msleep-yes" onclick="setBoolToggle('health.morningSleep', true)" class="px-3 py-1 rounded-lg text-xs font-semibold border transition">সকালে ঘুমিয়েছি</button>
+              <button type="button" id="btn-msleep-no" onclick="setBoolToggle('health.morningSleep', false)" class="px-3 py-1 rounded-lg text-xs font-semibold border transition">ঘুমাইনি</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="bg-paper-100/70 border border-paper-300 rounded-xl p-2.5">
+              <label class="text-[11px] font-bold text-slateink-700 block mb-1">রাতে কয়টায় ঘুমিয়েছি</label>
+              <input type="time" id="inp-sleep-time" oninput="updateField('health.sleepTime', this.value); updateSleepDuration();" class="w-full bg-paper-50 border border-paper-300 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+            </div>
+            <div class="bg-paper-100/70 border border-paper-300 rounded-xl p-2.5">
+              <label class="text-[11px] font-bold text-slateink-700 block mb-1">সকালে কয়টায় উঠেছি</label>
+              <input type="time" id="inp-wake-time" oninput="updateField('health.wakeTime', this.value); updateSleepDuration();" class="w-full bg-paper-50 border border-paper-300 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+            </div>
+            <div class="bg-emeralddeep-50/70 border border-emeralddeep-100 rounded-xl p-2.5 flex flex-col items-center justify-center">
+              <span class="text-[11px] text-emeralddeep-700 font-medium">মোট ঘুমের হিসাব</span>
+              <span id="sleep-duration-display" class="text-sm font-bold text-emeralddeep-800">—</span>
+            </div>
+          </div>
+          <div class="bg-goldwarm-50/60 border border-goldwarm-100 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-goldwarm-600 flex items-center gap-1.5">
+                <i data-lucide="activity" class="w-3.5 h-3.5"></i> দৈনিক ব্যায়াম
+              </span>
+              <div class="flex gap-1.5">
+                <button type="button" id="btn-ex-yes" onclick="setBoolToggle('health.exerciseDone', true)" class="px-3 py-1 rounded-lg text-[11px] font-semibold border transition">করেছি</button>
+                <button type="button" id="btn-ex-no" onclick="setBoolToggle('health.exerciseDone', false)" class="px-3 py-1 rounded-lg text-[11px] font-semibold border transition">করিনি</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="flex items-center gap-1.5">
+                <input type="number" min="0" id="inp-ex-min" oninput="updateField('health.exerciseMinutes', Number(this.value)||0)" placeholder="মিনিট" class="w-full bg-paper-50 border border-paper-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-goldwarm-500" />
+                <span class="text-xs text-slateink-500 shrink-0">মিনিট</span>
+              </div>
+              <input type="text" id="inp-ex-note" oninput="updateField('health.exerciseNote', this.value)" placeholder="কী ব্যায়াম করেছি (যেমন: হাঁটা, পুশআপ)..." class="sm:col-span-2 bg-paper-50 border border-paper-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-goldwarm-500" />
+            </div>
+          </div>
+          <div id="custom-health-container" class="space-y-2"></div>
+        </div>
+      </details>
+
+      <details open class="bg-paper-50 border border-paper-300 rounded-2xl shadow-sm overflow-hidden">
+        <summary class="px-4 py-3.5 bg-paper-100 border-b border-paper-200 flex items-center justify-between cursor-pointer select-none">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-goldwarm-500 text-paper-50 flex items-center justify-center">
+              <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-sm sm:text-base text-slateink-900">৪. দৈনিক পড়াশোনা</h2>
+              <p class="text-[11px] text-slateink-500">সময়, নতুন শিক্ষা, ক্লাস নোট ও বাহ্যিক বই</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-slateink-700 chevron-icon transition-transform"></i>
+        </summary>
+        <div class="p-4 space-y-3.5">
+          <div class="flex items-center justify-between bg-paper-100/70 border border-paper-300 rounded-xl p-3">
+            <span class="text-xs font-bold text-slateink-700">পড়াশোনার মোট সময়</span>
+            <div class="flex items-center gap-2">
+              <input type="number" min="0" id="inp-study-hr" oninput="updateField('study.hours', Number(this.value)||0)" placeholder="০" class="w-14 bg-paper-50 border border-paper-300 rounded-lg px-2 py-1 text-xs text-center font-bold focus:outline-none focus:ring-2 focus:ring-goldwarm-500" />
+              <span class="text-xs text-slateink-500">ঘণ্টা</span>
+              <input type="number" min="0" max="59" id="inp-study-min" oninput="updateField('study.minutes', Number(this.value)||0)" placeholder="০" class="w-14 bg-paper-50 border border-paper-300 rounded-lg px-2 py-1 text-xs text-center font-bold focus:outline-none focus:ring-2 focus:ring-goldwarm-500" />
+              <span class="text-xs text-slateink-500">মিনিট</span>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slateink-700 block mb-1">আজকে নতুন কী বিষয় শিখেছি?</label>
+            <textarea id="inp-study-new" rows="2" oninput="updateField('study.newLearned', this.value)" placeholder="আজকের নতুন কোনো বিষয়, তথ্য বা শিক্ষা..." class="w-full bg-paper-100/60 border border-paper-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-goldwarm-500 resize-none"></textarea>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slateink-700 block mb-1">ক্লাসের পড়ার সংক্ষিপ্ত নোট</label>
+            <textarea id="inp-study-notes" rows="2" oninput="updateField('study.classNotes', this.value)" placeholder="ক্লাসের গুরুত্বপূর্ণ পয়েন্টগুলো সংক্ষেপে লিখুন..." class="w-full bg-paper-100/60 border border-paper-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-goldwarm-500 resize-none"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="inp-book-name" oninput="updateField('study.bookName', this.value)" placeholder="বাহ্যিক বইয়ের নাম" class="sm:col-span-2 bg-paper-100/60 border border-paper-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-goldwarm-500" />
+            <input type="number" min="0" id="inp-book-pages" oninput="updateField('study.bookPages', Number(this.value)||0)" placeholder="কয় পৃষ্ঠা পড়েছি" class="bg-paper-100/60 border border-paper-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-goldwarm-500" />
+          </div>
+          <div id="custom-study-container" class="space-y-2"></div>
+        </div>
+      </details>
+
+      <details open class="bg-paper-50 border border-paper-300 rounded-2xl shadow-sm overflow-hidden">
+        <summary class="px-4 py-3.5 bg-paper-100 border-b border-paper-200 flex items-center justify-between cursor-pointer select-none">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-slateink-700 text-paper-50 flex items-center justify-center">
+              <i data-lucide="briefcase" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-sm sm:text-base text-slateink-900">৫. দৈনিক কাজ ও আত্মসমালোচনা</h2>
+              <p class="text-[11px] text-slateink-500">কাজের সময়, ফোন ব্যবহার, ভালো ও খারাপ কাজ</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-slateink-700 chevron-icon transition-transform"></i>
+        </summary>
+        <div class="p-4 space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-paper-100/70 border border-paper-300 rounded-xl p-3 flex items-center justify-between">
+              <span class="text-xs font-bold text-slateink-700">কাজের সময়</span>
+              <div class="flex items-center gap-1.5">
+                <input type="number" min="0" id="inp-work-hr" oninput="updateField('work.workHours', Number(this.value)||0)" placeholder="০" class="w-12 bg-paper-50 border border-paper-300 rounded-lg px-1.5 py-1 text-xs text-center font-bold" />
+                <span class="text-[11px] text-slateink-500">ঘঃ</span>
+                <input type="number" min="0" max="59" id="inp-work-min" oninput="updateField('work.workMinutes', Number(this.value)||0)" placeholder="০" class="w-12 bg-paper-50 border border-paper-300 rounded-lg px-1.5 py-1 text-xs text-center font-bold" />
+                <span class="text-[11px] text-slateink-500">মিঃ</span>
+              </div>
+            </div>
+            <div class="bg-paper-100/70 border border-paper-300 rounded-xl p-3 flex items-center justify-between">
+              <span class="text-xs font-bold text-slateink-700">মোবাইল ব্যবহার</span>
+              <div class="flex items-center gap-1.5">
+                <input type="number" min="0" id="inp-phone-hr" oninput="updateField('work.phoneHours', Number(this.value)||0)" placeholder="০" class="w-12 bg-paper-50 border border-paper-300 rounded-lg px-1.5 py-1 text-xs text-center font-bold" />
+                <span class="text-[11px] text-slateink-500">ঘঃ</span>
+                <input type="number" min="0" max="59" id="inp-phone-min" oninput="updateField('work.phoneMinutes', Number(this.value)||0)" placeholder="০" class="w-12 bg-paper-50 border border-paper-300 rounded-lg px-1.5 py-1 text-xs text-center font-bold" />
+                <span class="text-[11px] text-slateink-500">মিঃ</span>
+              </div>
+            </div>
+          </div>
+          <div class="bg-emeralddeep-50/50 border border-emeralddeep-100 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emeralddeep-800">ভালো কাজ করেছি কি?</span>
+              <div class="flex gap-1.5">
+                <button type="button" id="btn-good-yes" onclick="setBoolToggle('work.goodDeedDone', true)" class="px-3 py-1 rounded-lg text-xs font-semibold border transition">হ্যাঁ</button>
+                <button type="button" id="btn-good-no" onclick="setBoolToggle('work.goodDeedDone', false)" class="px-3 py-1 rounded-lg text-xs font-semibold border transition">না</button>
+              </div>
+            </div>
+            <input type="text" id="inp-good-note" oninput="updateField('work.goodDeedNote', this.value)" placeholder="কী ভালো কাজ করেছি..." class="w-full bg-paper-50 border border-paper-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+          </div>
+          <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-rose-800">খারাপ কাজ করেছি কি?</span>
+              <div class="flex gap-1.5">
+                <button type="button" id="btn-bad-yes" onclick="setBoolToggle('work.badDeedDone', true)" class="px-3 py-1 rounded-lg text-xs font-semibold border transition">হ্যাঁ</button>
+                <button type="button" id="btn-bad-no" onclick="setBoolToggle('work.badDeedDone', false)" class="px-3 py-1 rounded-lg text-xs font-semibold border transition">না</button>
+              </div>
+            </div>
+            <input type="text" id="inp-bad-note" oninput="updateField('work.badDeedNote', this.value)" placeholder="করে থাকলে কেন করেছি (আত্মসমালোচনা ও তওবা)..." class="w-full bg-paper-50 border border-paper-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          </div>
+          <div id="custom-work-container" class="space-y-2"></div>
+        </div>
+      </details>
+
+      <details open class="bg-paper-50 border border-paper-300 rounded-2xl shadow-sm overflow-hidden">
+        <summary class="px-4 py-3.5 bg-paper-100 border-b border-paper-200 flex items-center justify-between cursor-pointer select-none">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-emeralddeep-600 text-paper-50 flex items-center justify-center">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-sm sm:text-base text-slateink-900">৬. খরচ ও সঞ্চয়</h2>
+              <p class="text-[11px] text-slateink-500">দৈনিক খরচ ও সেভিংস এর হিসাব</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-slateink-700 chevron-icon transition-transform"></i>
+        </summary>
+        <div class="p-4 space-y-3.5">
+          <div id="expenses-list" class="space-y-2"></div>
+          <button type="button" onclick="addExpenseRow()" class="w-full py-2 rounded-xl border border-dashed border-emeralddeep-600 text-emeralddeep-700 text-xs font-bold hover:bg-emeralddeep-50 transition flex items-center justify-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> নতুন খরচ যোগ করুন
+          </button>
+          <div class="grid grid-cols-2 gap-3 pt-2 border-t border-paper-200">
+            <div class="bg-paper-100 rounded-xl p-3 text-center">
+              <div class="text-[11px] text-slateink-500 font-medium">আজকের মোট খরচ</div>
+              <div id="total-expense-display" class="text-lg font-bold text-rose-700">৳ ০</div>
+            </div>
+            <div class="bg-emeralddeep-50 border border-emeralddeep-100 rounded-xl p-3">
+              <label class="text-[11px] text-emeralddeep-700 font-medium block text-center mb-1">আজকের সঞ্চয় (টাকা)</label>
+              <input type="number" min="0" id="inp-savings" oninput="updateField('finance.savings', Number(this.value)||0)" placeholder="০" class="w-full bg-paper-50 border border-emeralddeep-100 rounded-lg px-2 py-1 text-sm font-bold text-center text-emeralddeep-700 focus:outline-none focus:ring-2 focus:ring-emeralddeep-600" />
+            </div>
+          </div>
+          <div id="custom-finance-container" class="space-y-2"></div>
+        </div>
+      </details>
+
+      <details open class="bg-paper-50 border border-paper-300 rounded-2xl shadow-sm overflow-hidden">
+        <summary class="px-4 py-3.5 bg-paper-100 border-b border-paper-200 flex items-center justify-between cursor-pointer select-none">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-goldwarm-600 text-paper-50 flex items-center justify-center">
+              <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-sm sm:text-base text-slateink-900">৭. মুহাসাবা ও অভিজ্ঞতা</h2>
+              <p class="text-[11px] text-slateink-500">কী বাকি থাকল ও সারাদিনের অভিজ্ঞতা</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-slateink-700 chevron-icon transition-transform"></i>
+        </summary>
+        <div class="p-4 space-y-3">
+          <div>
+            <label class="text-xs font-bold text-slateink-700 block mb-1">কোন কাজটি হয়নি এবং কেন হয়নি?</label>
+            <textarea id="inp-missed-reason" rows="2" oninput="updateField('summary.missedReason', this.value)" placeholder="যে কাজটি বাকি রয়েছে তার কারণ লিখুন..." class="w-full bg-paper-100/60 border border-paper-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-goldwarm-500 resize-none"></textarea>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slateink-700 block mb-1">সারাদিনের অভিজ্ঞতা ও অনুভূতি</label>
+            <textarea id="inp-experience" rows="3" oninput="updateField('summary.experience', this.value)" placeholder="আজকের দিনটি কেমন কাটল, আল্লাহর কোনো নেয়ামত বা শিক্ষণীয় ঘটনা..." class="w-full bg-paper-100/60 border border-paper-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-goldwarm-500 resize-none"></textarea>
+          </div>
+        </div>
+      </details>
+
+      <div class="flex items-center justify-between bg-paper-50 border border-paper-300 rounded-2xl p-3 shadow-sm">
+        <span id="save-indicator" class="text-xs text-slateink-500 flex items-center gap-1.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emeralddeep-600"></i>
+          স্বয়ংক্রিয়ভাবে সংরক্ষিত হচ্ছে
+        </span>
+        <button onclick="manualSave()" class="bg-emeralddeep-700 hover:bg-emeralddeep-800 text-paper-50 text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition active:scale-95">
+          সংরক্ষণ করুন
+        </button>
+      </div>
+    </section>
+
+    <section id="tab-calendar" class="hidden space-y-4">
+      <div class="bg-paper-50 border border-paper-300 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <label class="text-xs font-bold text-slateink-700">বছর:</label>
+          <select id="cal-year-select" onchange="renderCalendar()" class="bg-paper-100 border border-paper-300 rounded-xl px-3 py-1.5 text-sm font-bold text-emeralddeep-700 focus:outline-none">
+            <option value="2026">২০২৬</option>
+            <option value="2027" selected>২০২৭</option>
+            <option value="2028">২০২৮</option>
+            <option value="2029">২০২৯</option>
+            <option value="2030">২০৩০</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="text-xs font-bold text-slateink-700">মাস:</label>
+          <select id="cal-month-select" onchange="renderCalendar()" class="bg-paper-100 border border-paper-300 rounded-xl px-3 py-1.5 text-sm font-bold text-slateink-800 focus:outline-none"></select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <div class="bg-paper-50 border border-paper-300 rounded-2xl p-3 text-center">
+          <div class="text-[11px] text-slateink-500">আউয়াল ওয়াক্ত নামাজ</div>
+          <div id="mstat-awal" class="text-lg font-bold text-emeralddeep-700">০</div>
+        </div>
+        <div class="bg-paper-50 border border-paper-300 rounded-2xl p-3 text-center">
+          <div class="text-[11px] text-slateink-500">তাহাজ্জুদ ও রোজা</div>
+          <div id="mstat-tahr" class="text-sm font-bold text-emeralddeep-700 mt-1">০ দিন / ০ টি</div>
+        </div>
+        <div class="bg-paper-50 border border-paper-300 rounded-2xl p-3 text-center">
+          <div class="text-[11px] text-slateink-500">মোট দরুদ ও ইস্তেগফার</div>
+          <div id="mstat-zikr" class="text-lg font-bold text-goldwarm-600">০</div>
+        </div>
+        <div class="bg-paper-50 border border-paper-300 rounded-2xl p-3 text-center">
+          <div class="text-[11px] text-slateink-500">মোট ব্যায়াম</div>
+          <div id="mstat-exercise" class="text-lg font-bold text-slateink-900">০ মিঃ</div>
+        </div>
+        <div class="bg-paper-50 border border-paper-300 rounded-2xl p-3 text-center">
+          <div class="text-[11px] text-slateink-500">মোট পড়াশোনা</div>
+          <div id="mstat-study" class="text-lg font-bold text-slateink-900">০ ঘণ্টা</div>
+        </div>
+        <div class="bg-paper-50 border border-paper-300 rounded-2xl p-3 text-center">
+          <div class="text-[11px] text-slateink-500">খরচ / সঞ্চয়</div>
+          <div id="mstat-finance" class="text-sm font-bold text-emeralddeep-700 mt-1">৳০ / ৳০</div>
+        </div>
+      </div>
+
+      <div class="bg-paper-50 border border-paper-300 rounded-2xl p-4 shadow-sm space-y-3">
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-slateink-500">
+          <div>রবি</div><div>সোম</div><div>মঙ্গল</div><div>বুধ</div><div>বৃহঃ</div><div>শুক্র</div><div>শনি</div>
+        </div>
+        <div id="cal-grid" class="grid grid-cols-7 gap-1.5"></div>
+        <p class="text-[11px] text-slateink-500 text-center pt-1">যেকোনো তারিখে ক্লিক করলে সেই দিনের স্লাইড খুলে যাবে।</p>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="hidden space-y-4">
+      <div class="bg-paper-50 border border-paper-300 rounded-2xl p-4 shadow-sm space-y-3">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emeralddeep-700 text-paper-50 flex items-center justify-center shrink-0">
+            <i data-lucide="cloud-upload" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-bold text-base text-slateink-900">লোকাল ব্যাকআপ ও গুগল ড্রাইভ/ইমেইল সংরক্ষণ</h2>
+            <p class="text-xs text-slateink-500 mt-0.5">ফোন নষ্ট হলেও যেন আপনার ২০২৭ সালের সব তথ্য ফিরে পান, সেজন্য নিচের লোকাল ব্যাকআপ ডাউনলোড করে গুগল ড্রাইভ বা ইমেইলে সেভ করে রাখতে পারেন।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-paper-50 border border-paper-300 rounded-2xl p-4 shadow-sm space-y-3">
+        <h2 class="font-bold text-base text-slateink-900 flex items-center gap-2">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-goldwarm-600"></i> সেক্টর কাস্টমাইজেশন (যোগ / বিয়োগ)
+        </h2>
+        <p class="text-xs text-slateink-500">প্রতিটি সেক্টরে নিজের প্রয়োজন অনুযায়ী নতুন আইটেম যুক্ত করুন বা আগেরটি মুছে ফেলুন।</p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <select id="custom-sector-select" class="bg-paper-100 border border-paper-300 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none">
+            <option value="ibadah">১. ইবাদত</option>
+            <option value="masnun">২. মাসনুন আমল</option>
+            <option value="health">৩. ঘুম ও ব্যায়াম</option>
+            <option value="study">৪. দৈনিক পড়াশোনা</option>
+            <option value="work">৫. দৈনিক কাজ</option>
+            <option value="finance">৬. খরচ ও সঞ্চয়</option>
+          </select>
+          <input type="text" id="custom-item-label" placeholder="নতুন আইটেমের নাম লিখুন..." class="flex-1 bg-paper-100 border border-paper-300 rounded-xl px-3 py-2 text-xs focus:outline-none" />
+          <button onclick="addCustomField()" class="bg-emeralddeep-700 hover:bg-emeralddeep-800 text-paper-50 text-xs font-bold px-4 py-2 rounded-xl shrink-0">যোগ করুন</button>
+        </div>
+        <div id="custom-fields-manager" class="space-y-2 pt-2"></div>
+      </div>
+
+      <div class="bg-paper-50 border border-paper-300 rounded-2xl p-4 shadow-sm space-y-3">
+        <h2 class="font-bold text-base text-slateink-900 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emeralddeep-700"></i> লোকাল ফাইল ব্যাকআপ (JSON)
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportJSON()" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl bg-emeralddeep-700 hover:bg-emeralddeep-800 text-paper-50 text-xs font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4"></i> ব্যাকআপ ডাউনলোড
+          </button>
+          <label class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl bg-paper-200 hover:bg-paper-300 text-slateink-900 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4"></i> ব্যাকআপ রিস্টোর
+            <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-paper-50/95 backdrop-blur-md border-t border-paper-300">
+    <div class="max-w-3xl mx-auto px-4 py-2 flex items-center justify-around">
+      <button onclick="switchTab('today')" data-tab="today" class="nav-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl text-emeralddeep-700 bg-emeralddeep-50 font-bold transition">
+        <i data-lucide="book-open-check" class="w-5 h-5"></i>
+        <span class="text-[11px]">আজকের স্লাইড</span>
+      </button>
+      <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl text-slateink-500 hover:text-slateink-900 font-medium transition">
+        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+        <span class="text-[11px]">ক্যালেন্ডার ২০২৭</span>
+      </button>
+      <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl text-slateink-500 hover:text-slateink-900 font-medium transition">
+        <i data-lucide="settings" class="w-5 h-5"></i>
+        <span class="text-[11px]">সেটিংস ও ব্যাকআপ</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slateink-900 text-paper-50 text-xs font-medium px-4 py-2 rounded-full shadow-lg flex items-center gap-2 toast-anim">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emeralddeep-100"></i>
+    <span id="toast-msg">সংরক্ষিত হয়েছে</span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'muhasabah_diary_2027_v2';
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    const BN_MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+    const BN_DAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+    const PRAYERS = [
+      { key: 'fajr', label: 'ফজর' }, { key: 'dhuhr', label: 'যোহর' },
+      { key: 'asr', label: 'আসর' }, { key: 'maghrib', label: 'মাগরিব' }, { key: 'isha', label: 'এশা' }
+    ];
+    const PRAYER_ACTIVE_CLASSES = {
+      awal: 'bg-emeralddeep-700 text-paper-50 border-emeralddeep-700',
+      late: 'bg-goldwarm-500 text-paper-50 border-goldwarm-500',
+      qaza: 'bg-rose-600 text-paper-50 border-rose-600'
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function safeIcons() { if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons(); }
+    function toBn(n) { return String(n).replace(/\d/g, d => BN_DIGITS[d]); }
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function parseDate(s) {
+      const [y, m, d] = s.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+    function getBanglaDateString(dateObj) {
+      const m = dateObj.getMonth() + 1, d = dateObj.getDate(), y = dateObj.getFullYear();
+      const bnMonths = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'];
+      const starts = [[4, 14], [5, 15], [6, 15], [7, 16], [8, 16], [9, 16], [10, 17], [11, 16], [12, 16], [1, 15], [2, 14], [3, 15]];
+      let bnMonthIdx = 8, bnDay = 1;
+      const bnYear = (m < 4 || (m === 4 && d < 14)) ? y - 594 : y - 593;
+      for (let i = 0; i < starts.length; i++) {
+        const [sm, sd] = starts[i], [nm, nd] = starts[(i + 1) % 12];
+        const afterStart = (m > sm || (m === sm && d >= sd)), beforeNext = (m < nm || (m === nm && d < nd));
+        if (sm <= nm ? (afterStart && beforeNext) : (afterStart || beforeNext)) {
+          bnMonthIdx = i;
+          const startDate = new Date(y - (sm > m ? 1 : 0), sm - 1, sd);
+          bnDay = Math.floor((dateObj - startDate) / 86400000) + 1;
+          break;
+        }
+      }
+      return `${toBn(bnDay)} ${bnMonths[bnMonthIdx]} ${toBn(bnYear)} বঙ্গাব্দ`;
+    }
+    function getHijriDateString(dateObj) {
+      try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(dateObj); }
+      catch { return 'হিজরি তারিখ'; }
+    }
+    function emptyEntry() {
+      return {
+        ibadah: { morningAmol: false, eveningAmol: false, prayers: { fajr: '', dhuhr: '', asr: '', maghrib: '', isha: '' }, naflRakat: 0, naflNote: '', tahajjudDone: null, tahajjudRakat: 0, rozaDone: null, rozaNote: '', duroodCount: 0, istighfarCount: 0, quranSurah: '', quranAyah: '', quranPages: 0, hifzPosition: '', sadaqahDone: false, sadaqahAmount: 0, sadaqahNote: '', duaMemCount: 0, duaMemText: '', duaForOthers: '', ruqyahDone: null, ruqyahTime: '' },
+        masnun: { wakeUpDua: false, washroomDua: false, foodDua: false, miswak: false, sleepDua: false, homeDua: false, otherNotes: '' },
+        health: { morningSleep: null, sleepTime: '', wakeTime: '', exerciseDone: null, exerciseMinutes: 0, exerciseNote: '' },
+        study: { hours: 0, minutes: 0, newLearned: '', classNotes: '', bookName: '', bookPages: 0 },
+        work: { workHours: 0, workMinutes: 0, phoneHours: 0, phoneMinutes: 0, goodDeedDone: null, goodDeedNote: '', badDeedDone: null, badDeedNote: '' },
+        finance: { expenses: [], savings: 0 },
+        summary: { missedReason: '', experience: '' },
+        customValues: {}
+      };
+    }
+    function normalizeEntry(raw) {
+      const base = emptyEntry();
+      if (!raw) return base;
+      return {
+        ...base, ...raw,
+        ibadah: { ...base.ibadah, ...(raw.ibadah || {}), prayers: { ...base.ibadah.prayers, ...((raw.ibadah && raw.ibadah.prayers) || {}) } },
+        masnun: { ...base.masnun, ...(raw.masnun || {}) },
+        health: { ...base.health, ...(raw.health || {}) },
+        study: { ...base.study, ...(raw.study || {}) },
+        work: { ...base.work, ...(raw.work || {}) },
+        finance: { ...base.finance, ...(raw.finance || {}) },
+        summary: { ...base.summary, ...(raw.summary || {}) },
+        customValues: raw.customValues || {}
+      };
+    }
+    let appState = { entries: {}, customFields: [] }, currentDateStr = getTodayStr(), saveTimer = null;
+    function loadLocal() {
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('muhasabah_diary_2027_v1');
+      if (raw) { try { const p = JSON.parse(raw); appState = { entries: p.entries || {}, customFields: Array.isArray(p.customFields) ? p.customFields : [] }; } catch {} }
+    }
+    function persistLocal() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) { console.warn(e); } }
+    function getEntry(d) { return (appState.entries[d] = normalizeEntry(appState.entries[d] || emptyEntry())); }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+    function scheduleSave() {
+      const ind = document.getElementById('save-indicator');
+      if (ind) ind.innerHTML = '<i data-lucide="loader" class="w-4 h-4 text-goldwarm-500"></i> সংরক্ষণ হচ্ছে...';
+      safeIcons();
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        persistLocal();
+        if (ind) ind.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4 text-emeralddeep-600"></i> সংরক্ষিত ✓';
+        safeIcons();
+      }, 350);
+    }
+    function updateField(path, value) {
+      const e = getEntry(currentDateStr), parts = path.split('.');
+      let obj = e;
+      for (let i = 0; i < parts.length - 1; i++) obj = obj[parts[i]];
+      obj[parts[parts.length - 1]] = value;
+      scheduleSave(); updateProgress();
+    }
+    function togglePrayer(prayerKey, statusKey) {
+      const e = getEntry(currentDateStr);
+      e.ibadah.prayers[prayerKey] = (e.ibadah.prayers[prayerKey] === statusKey) ? '' : statusKey;
+      scheduleSave(); refreshPrayerButtons(e); updateProgress();
+    }
+    function refreshPrayerButtons(entry) {
+      document.querySelectorAll('.prayer-btn').forEach(btn => {
+        const isSelected = entry.ibadah.prayers[btn.dataset.prayer] === btn.dataset.status;
+        btn.className = `prayer-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${isSelected ? PRAYER_ACTIVE_CLASSES[btn.dataset.status] : 'bg-paper-50 text-slateink-700 border-paper-300 hover:bg-paper-200'}`;
+      });
+    }
+    function setBoolToggle(path, val) { updateField(path, val); renderCurrentDay(); }
+    function incrementCount(type, amount) {
+      const e = getEntry(currentDateStr), key = type === 'durood' ? 'duroodCount' : 'istighfarCount';
+      e.ibadah[key] = (Number(e.ibadah[key]) || 0) + amount;
+      document.getElementById(`inp-${type}`).value = e.ibadah[key];
+      scheduleSave(); updateProgress();
+    }
+    function updateSleepDuration() {
+      const e = getEntry(currentDateStr), st = e.health.sleepTime, wt = e.health.wakeTime, out = document.getElementById('sleep-duration-display');
+      if (!st || !wt) { out.textContent = '—'; return; }
+      const [sh, sm] = st.split(':').map(Number), [wh, wm] = wt.split(':').map(Number);
+      let mins = (wh * 60 + wm) - (sh * 60 + sm);
+      if (mins < 0) mins += 1440;
+      out.textContent = `${toBn(Math.floor(mins / 60))} ঘঃ ${toBn(mins % 60)} মিঃ`;
+    }
+    function calcCompletion(entry) {
+      let total = 12, score = 0;
+      if (entry.ibadah.morningAmol) score++;
+      if (entry.ibadah.eveningAmol) score++;
+      PRAYERS.forEach(p => { const st = entry.ibadah.prayers[p.key]; if (st) score += (st === 'awal' ? 1 : 0.6); });
+      if (entry.ibadah.duroodCount > 0 || entry.ibadah.istighfarCount > 0 || entry.ibadah.quranPages > 0) score++;
+      if (entry.ibadah.tahajjudDone === true || entry.ibadah.naflRakat > 0) score++;
+      const ms = entry.masnun || {}, msDone = [ms.wakeUpDua, ms.washroomDua, ms.foodDua, ms.miswak, ms.sleepDua, ms.homeDua].filter(Boolean).length;
+      if (msDone > 0) score += (msDone / 6);
+      if (entry.health && entry.health.exerciseDone === true) score++;
+      if (entry.study.hours > 0 || entry.study.minutes > 0 || entry.study.bookPages > 0) score++;
+      return Math.min(100, Math.round((score / total) * 100));
+    }
+    function updateProgress() {
+      const pct = calcCompletion(getEntry(currentDateStr));
+      document.getElementById('daily-progress-text').textContent = `${toBn(pct)}%`;
+      document.getElementById('daily-progress-bar').style.width = `${pct}%`;
+    }
+    function setBtn(id, active, cls) {
+      const b = document.getElementById(id);
+      if (b) b.className = `px-3 py-1 rounded-lg text-[11px] font-semibold border transition ${active ? cls : 'bg-paper-50 text-slateink-700 border-paper-300'}`;
+    }
+    function renderExpenses(entry) {
+      const listEl = document.getElementById('expenses-list');
+      let total = 0;
+      const rows = entry.finance.expenses || [];
+      listEl.innerHTML = rows.map((row, i) => {
+        total += Number(row.amount) || 0;
+        return `<div class="flex items-center gap-2"><input type="text" value="${escapeHtml(row.desc || '')}" oninput="updateExpense(${i}, 'desc', this.value)" placeholder="কোথায় খরচ করেছেন" class="flex-1 bg-paper-100/70 border border-paper-300 rounded-xl px-3 py-1.5 text-xs focus:outline-none" /><input type="number" min="0" value="${row.amount || ''}" oninput="updateExpense(${i}, 'amount', this.value)" placeholder="টাকা" class="w-24 bg-paper-100/70 border border-paper-300 rounded-xl px-2.5 py-1.5 text-xs font-bold focus:outline-none" /><button type="button" onclick="removeExpense(${i})" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`;
+      }).join('');
+      document.getElementById('total-expense-display').textContent = `৳ ${toBn(total)}`;
+    }
+    function addExpenseRow() { const e = getEntry(currentDateStr); e.finance.expenses.push({ desc: '', amount: 0 }); scheduleSave(); renderExpenses(e); safeIcons(); }
+    function updateExpense(idx, key, val) {
+      const e = getEntry(currentDateStr);
+      e.finance.expenses[idx][key] = key === 'amount' ? (Number(val) || 0) : val;
+      scheduleSave();
+      let total = 0;
+      e.finance.expenses.forEach(r => total += Number(r.amount) || 0);
+      document.getElementById('total-expense-display').textContent = `৳ ${toBn(total)}`;
+    }
+    function removeExpense(idx) { const e = getEntry(currentDateStr); e.finance.expenses.splice(idx, 1); scheduleSave(); renderExpenses(e); safeIcons(); }
+
+    function renderCurrentDay() {
+      const dObj = parseDate(currentDateStr), isToday = currentDateStr === getTodayStr();
+      document.getElementById('header-date-en').innerHTML = `<i data-lucide="calendar" class="w-3 h-3 text-goldwarm-100"></i> ${dObj.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+      document.getElementById('header-date-bn').textContent = getBanglaDateString(dObj);
+      document.getElementById('header-date-ar').textContent = getHijriDateString(dObj);
+      document.getElementById('slide-date-title').textContent = isToday ? 'আজকের স্লাইড' : `${toBn(dObj.getDate())} ${BN_MONTHS[dObj.getMonth()]} ${toBn(dObj.getFullYear())}`;
+      document.getElementById('slide-date-sub').textContent = `${BN_DAYS[dObj.getDay()]} • ${getBanglaDateString(dObj)}`;
+      document.getElementById('slide-date-picker').value = currentDateStr;
+      document.getElementById('btn-go-today').classList.toggle('hidden', isToday);
+      const e = getEntry(currentDateStr);
+      document.getElementById('chk-morning-amol').checked = !!e.ibadah.morningAmol;
+      document.getElementById('chk-evening-amol').checked = !!e.ibadah.eveningAmol;
+      refreshPrayerButtons(e);
+      document.getElementById('inp-nafl-rakat').value = e.ibadah.naflRakat || '';
+      document.getElementById('inp-nafl-note').value = e.ibadah.naflNote || '';
+      setBtn('btn-tahajjud-yes', e.ibadah.tahajjudDone === true, 'bg-emeralddeep-700 text-paper-50 border-emeralddeep-700');
+      setBtn('btn-tahajjud-no', e.ibadah.tahajjudDone === false, 'bg-slateink-700 text-paper-50 border-slateink-700');
+      document.getElementById('inp-tahajjud-rakat').value = e.ibadah.tahajjudRakat || '';
+      setBtn('btn-roza-yes', e.ibadah.rozaDone === true, 'bg-goldwarm-500 text-paper-50 border-goldwarm-500');
+      setBtn('btn-roza-no', e.ibadah.rozaDone === false, 'bg-slateink-700 text-paper-50 border-slateink-700');
+      document.getElementById('inp-roza-note').value = e.ibadah.rozaNote || '';
+      document.getElementById('inp-durood').value = e.ibadah.duroodCount || '';
+      document.getElementById('inp-istighfar').value = e.ibadah.istighfarCount || '';
+      document.getElementById('inp-quran-surah').value = e.ibadah.quranSurah || '';
+      document.getElementById('inp-quran-ayah').value = e.ibadah.quranAyah || '';
+      document.getElementById('inp-quran-pages').value = e.ibadah.quranPages || '';
+      document.getElementById('inp-hifz-pos').value = e.ibadah.hifzPosition || '';
+      document.getElementById('chk-sadaqah').checked = !!e.ibadah.sadaqahDone;
+      document.getElementById('inp-sadaqah-amount').value = e.ibadah.sadaqahAmount || '';
+      document.getElementById('inp-sadaqah-note').value = e.ibadah.sadaqahNote || '';
+      document.getElementById('inp-dua-count').value = e.ibadah.duaMemCount || '';
+      document.getElementById('inp-dua-text').value = e.ibadah.duaMemText || '';
+      document.getElementById('inp-dua-others').value = e.ibadah.duaForOthers || '';
+      setBtn('btn-ruqyah-yes', e.ibadah.ruqyahDone === true, 'bg-emeralddeep-700 text-paper-50 border-emeralddeep-700');
+      setBtn('btn-ruqyah-no', e.ibadah.ruqyahDone === false, 'bg-slateink-700 text-paper-50 border-slateink-700');
+      document.getElementById('inp-ruqyah-time').value = e.ibadah.ruqyahTime || '';
+      document.getElementById('chk-ms-wakeup').checked = !!e.masnun.wakeUpDua;
+      document.getElementById('chk-ms-washroom').checked = !!e.masnun.washroomDua;
+      document.getElementById('chk-ms-food').checked = !!e.masnun.foodDua;
+      document.getElementById('chk-ms-miswak').checked = !!e.masnun.miswak;
+      document.getElementById('chk-ms-sleep').checked = !!e.masnun.sleepDua;
+      document.getElementById('chk-ms-home').checked = !!e.masnun.homeDua;
+      document.getElementById('inp-masnun-notes').value = e.masnun.otherNotes || '';
+      setBtn('btn-msleep-yes', e.health.morningSleep === true, 'bg-goldwarm-500 text-paper-50 border-goldwarm-500');
+      setBtn('btn-msleep-no', e.health.morningSleep === false, 'bg-emeralddeep-700 text-paper-50 border-emeralddeep-700');
+      document.getElementById('inp-sleep-time').value = e.health.sleepTime || '';
+      document.getElementById('inp-wake-time').value = e.health.wakeTime || '';
+      updateSleepDuration();
+      setBtn('btn-ex-yes', e.health.exerciseDone === true, 'bg-emeralddeep-700 text-paper-50 border-emeralddeep-700');
+      setBtn('btn-ex-no', e.health.exerciseDone === false, 'bg-slateink-700 text-paper-50 border-slateink-700');
+      document.getElementById('inp-ex-min').value = e.health.exerciseMinutes || '';
+      document.getElementById('inp-ex-note').value = e.health.exerciseNote || '';
+      document.getElementById('inp-study-hr').value = e.study.hours || '';
+      document.getElementById('inp-study-min').value = e.study.minutes || '';
+      document.getElementById('inp-study-new').value = e.study.newLearned || '';
+      document.getElementById('inp-study-notes').value = e.study.classNotes || '';
+      document.getElementById('inp-book-name').value = e.study.bookName || '';
+      document.getElementById('inp-book-pages').value = e.study.bookPages || '';
+      document.getElementById('inp-work-hr').value = e.work.workHours || '';
+      document.getElementById('inp-work-min').value = e.work.workMinutes || '';
+      document.getElementById('inp-phone-hr').value = e.work.phoneHours || '';
+      document.getElementById('inp-phone-min').value = e.work.phoneMinutes || '';
+      document.getElementById('inp-good-note').value = e.work.goodDeedNote || '';
+      document.getElementById('inp-bad-note').value = e.work.badDeedNote || '';
+      setBtn('btn-good-yes', e.work.goodDeedDone === true, 'bg-emeralddeep-700 text-paper-50 border-emeralddeep-700');
+      setBtn('btn-good-no', e.work.goodDeedDone === false, 'bg-slateink-700 text-paper-50 border-slateink-700');
+      setBtn('btn-bad-yes', e.work.badDeedDone === true, 'bg-rose-600 text-paper-50 border-rose-600');
+      setBtn('btn-bad-no', e.work.badDeedDone === false, 'bg-emeralddeep-700 text-paper-50 border-emeralddeep-700');
+      renderExpenses(e);
+      document.getElementById('inp-savings').value = e.finance.savings || '';
+      document.getElementById('inp-missed-reason').value = e.summary.missedReason || '';
+      document.getElementById('inp-experience').value = e.summary.experience || '';
+      ['ibadah', 'masnun', 'health', 'study', 'work', 'finance'].forEach(sec => {
+        const box = document.getElementById(`custom-${sec}-container`);
+        if (!box) return;
+        const items = appState.customFields.filter(f => f.sector === sec);
+        box.innerHTML = items.map(f => `<label class="flex items-center justify-between bg-paper-100 border border-paper-300 rounded-xl px-3 py-2 cursor-pointer"><span class="text-xs font-semibold text-slateink-800">${escapeHtml(f.label)}</span><input type="checkbox" ${e.customValues && e.customValues[f.id] ? 'checked' : ''} onchange="updateField('customValues.${f.id}', this.checked)" class="w-4 h-4 accent-emeralddeep-700" /></label>`).join('');
+      });
+      updateProgress(); safeIcons();
+    }
+    function changeDay(delta) { const d = parseDate(currentDateStr); d.setDate(d.getDate() + delta); currentDateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; renderCurrentDay(); }
+    function jumpToDate(dateStr) { if (!dateStr) return; currentDateStr = dateStr; switchTab('today'); }
+    function goToToday() { currentDateStr = getTodayStr(); renderCurrentDay(); }
+    function manualSave() { persistLocal(); showToast('আজকের সকল তথ্য সংরক্ষিত হয়েছে'); }
+    function switchTab(tab) {
+      ['today', 'calendar', 'settings'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const a = b.dataset.tab === tab;
+        b.classList.toggle('text-emeralddeep-700', a); b.classList.toggle('bg-emeralddeep-50', a);
+        b.classList.toggle('font-bold', a); b.classList.toggle('text-slateink-500', !a);
+      });
+      if (tab === 'today') renderCurrentDay();
+      if (tab === 'calendar') renderCalendar();
+      if (tab === 'settings') renderCustomFieldsManager();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function initMonthSelect() {
+      const sel = document.getElementById('cal-month-select'), nowM = new Date().getMonth();
+      sel.innerHTML = BN_MONTHS.map((m, i) => `<option value="${i}" ${i === nowM ? 'selected' : ''}>${m}</option>`).join('');
+      const nowY = new Date().getFullYear(), ySel = document.getElementById('cal-year-select');
+      if (nowY >= 2026 && nowY <= 2030) ySel.value = String(nowY);
+    }
+    function renderCalendar() {
+      const y = Number(document.getElementById('cal-year-select').value), m = Number(document.getElementById('cal-month-select').value);
+      const firstDay = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate(), todayStr = getTodayStr();
+      let awalTotal = 0, tahajjudDays = 0, rozaDays = 0, zikrTotal = 0, exMins = 0, studyMins = 0, expTotal = 0, savTotal = 0, html = '';
+      for (let i = 0; i < firstDay; i++) html += '<div></div>';
+      for (let d = 1; d <= days; d++) {
+        const dStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`, rawEnt = appState.entries[dStr];
+        let dot = '';
+        if (rawEnt) {
+          const ent = normalizeEntry(rawEnt);
+          PRAYERS.forEach(p => { if (ent.ibadah.prayers[p.key] === 'awal') awalTotal++; });
+          if (ent.ibadah.tahajjudDone === true) tahajjudDays++;
+          if (ent.ibadah.rozaDone === true) rozaDays++;
+          zikrTotal += (Number(ent.ibadah.duroodCount) || 0) + (Number(ent.ibadah.istighfarCount) || 0);
+          exMins += (Number(ent.health.exerciseMinutes) || 0);
+          studyMins += (Number(ent.study.hours) || 0) * 60 + (Number(ent.study.minutes) || 0);
+          (ent.finance.expenses || []).forEach(r => expTotal += Number(r.amount) || 0);
+          savTotal += Number(ent.finance.savings) || 0;
+          const pct = calcCompletion(ent), color = pct >= 70 ? 'bg-emeralddeep-700' : pct >= 35 ? 'bg-goldwarm-500' : 'bg-rose-500';
+          dot = `<span class="w-1.5 h-1.5 rounded-full ${color}"></span>`;
+        }
+        const ring = dStr === todayStr ? 'ring-2 ring-emeralddeep-700 bg-emeralddeep-50 font-bold' : 'bg-paper-100 hover:bg-paper-200';
+        html += `<button onclick="jumpToDate('${dStr}')" class="aspect-square rounded-xl flex flex-col items-center justify-center gap-0.5 text-xs ${ring} transition"><span>${toBn(d)}</span>${dot}</button>`;
+      }
+      document.getElementById('cal-grid').innerHTML = html;
+      document.getElementById('mstat-awal').textContent = toBn(awalTotal);
+      document.getElementById('mstat-tahr').textContent = `${toBn(tahajjudDays)} দিন / ${toBn(rozaDays)} টি`;
+      document.getElementById('mstat-zikr').textContent = toBn(zikrTotal);
+      document.getElementById('mstat-exercise').textContent = `${toBn(exMins)} মিঃ`;
+      document.getElementById('mstat-study').textContent = `${toBn(Math.round(studyMins / 60))} ঘণ্টা`;
+      document.getElementById('mstat-finance').textContent = `৳${toBn(expTotal)} / ৳${toBn(savTotal)}`;
+    }
+    function addCustomField() {
+      const sector = document.getElementById('custom-sector-select').value, label = document.getElementById('custom-item-label').value.trim();
+      if (!label) return showToast('আইটেমের নাম লিখুন');
+      appState.customFields.push({ id: 'cf_' + Date.now(), sector, label });
+      document.getElementById('custom-item-label').value = '';
+      persistLocal(); renderCustomFieldsManager(); renderCurrentDay(); showToast('নতুন আইটেম যুক্ত হয়েছে');
+    }
+    function removeCustomField(id) {
+      appState.customFields = appState.customFields.filter(f => f.id !== id);
+      persistLocal(); renderCustomFieldsManager(); renderCurrentDay(); showToast('আইটেম মুছে ফেলা হয়েছে');
+    }
+    function renderCustomFieldsManager() {
+      const names = { ibadah: 'ইবাদত', masnun: 'মাসনুন আমল', health: 'ঘুম ও ব্যায়াম', study: 'পড়াশোনা', work: 'দৈনিক কাজ', finance: 'খরচ ও সঞ্চয়' };
+      const box = document.getElementById('custom-fields-manager');
+      if (appState.customFields.length === 0) { box.innerHTML = '<p class="text-xs text-slateink-400 text-center py-2">এখনো কোনো কাস্টম আইটেম যোগ করা হয়নি।</p>'; return; }
+      box.innerHTML = appState.customFields.map(f => `<div class="flex items-center justify-between bg-paper-100 border border-paper-300 rounded-xl px-3 py-2 text-xs"><span><strong class="text-emeralddeep-700">[${escapeHtml(names[f.sector] || f.sector)}]</strong> ${escapeHtml(f.label)}</span><button onclick="removeCustomField('${escapeHtml(f.id)}')" class="text-rose-600 font-bold">মুছুন</button></div>`).join('');
+    }
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = `muhasabah-diary-backup-${getTodayStr()}.json`; a.click(); URL.revokeObjectURL(url);
+      showToast('ব্যাকআপ ফাইল ডাউনলোড হয়েছে');
+    }
+    function importJSON(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const validEntries = parsed && typeof parsed.entries === 'object' && parsed.entries !== null && !Array.isArray(parsed.entries);
+          if (validEntries) {
+            appState = { entries: parsed.entries, customFields: Array.isArray(parsed.customFields) ? parsed.customFields : [] };
+            persistLocal(); renderCurrentDay(); renderCalendar(); renderCustomFieldsManager(); showToast('ব্যাকআপ সফলভাবে রিস্টোর হয়েছে');
+          } else { showToast('ভুল ব্যাকআপ ফাইল!'); }
+        } catch { showToast('ফাইলটি পড়া যায়নি!'); }
+        ev.target.value = '';
+      };
+      r.readAsText(file);
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocal(); initMonthSelect(); renderCurrentDay(); safeIcons();
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  </script>
+</body>
+</html>
